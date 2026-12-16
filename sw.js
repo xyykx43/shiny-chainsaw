@@ -1,6 +1,6 @@
 // 星尘·古牌 Service Worker：HTML/JS/字体走网络优先，图片走缓存优先
-const CACHE = 'xingchen-theatre-1';
-const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
+const CACHE = 'xingchen-ciel-1';
+const CORE = ['./', './index.html', './manifest.json', './ciel/house.js', './ciel/fable.js', './ciel/play.css', './ciel/ink.woff2', './ciel/paint/back.webp'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(

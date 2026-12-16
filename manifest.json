@@ -1,17 +1,17 @@
 {
   "name": "星尘剧场",
   "short_name": "星尘剧场",
-  "description": "七十八场塔罗夜戏。",
+  "description": "云上来信，一场由你选牌的童话。",
   "lang": "zh-CN",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#090f2d",
-  "theme_color": "#090f2d",
+  "background_color": "#ecf6ff",
+  "theme_color": "#ecf6ff",
   "icons": [
-    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "./ciel/paint/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./ciel/paint/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./ciel/paint/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

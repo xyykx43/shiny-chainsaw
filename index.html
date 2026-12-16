@@ -1,25 +1,134 @@
 <!doctype html>
-<html lang="zh-CN"><head>
+<html lang="zh-CN">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>星尘剧场 · 塔罗之夜</title>
-<meta name="theme-color" content="#090f2d">
-<meta name="description" content="星尘古牌的七十八幕夜戏。抽一张塔罗牌，走进画里，替故事中的自己做一次选择。">
-<link rel="manifest" href="./manifest.json">
-<link rel="icon" href="./nocturne/art/seal.png">
-<link rel="stylesheet" href="./nocturne/stage.css">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ecf6ff">
+<title>星尘剧场 · 云上来信</title>
+<meta name="description" content="选一副牌阵，让七十八张水彩塔罗，替你演一场云上的童话。">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="ciel/paint/back.webp">
+<link rel="stylesheet" href="ciel/play.css">
 </head>
-<body data-page="poster">
-<main id="theatre">
- <div id="camera" aria-hidden="true"><div id="sky"></div><div id="set"></div><div class="cloud west"></div><div class="cloud east"></div><div id="dust"></div><div class="wing left"></div><div class="wing right"></div></div>
- <div id="screen" aria-live="polite"></div>
- <header><button id="library" aria-label="打开票夹"></button><button id="sound" aria-label="开启声音"></button></header>
- <div id="cut" aria-hidden="true"></div>
+<body>
+<div class="sky"></div><div class="glints" aria-hidden="true"></div>
+<header><button id="library"><svg viewBox="0 0 24 24"><path d="M3 4q5-1 9 2 4-3 9-2v15q-5-1-9 2-4-3-9-2zM12 6v15"/></svg>手记</button>
+<button id="bgmToggleBtn">音乐</button></header>
+<main>
+<section id="coverLayer">
+ <div class="title">
+  <div class="sigil">✦</div>
+  <small>THEATRE OF STARS</small>
+  <h1>星尘剧场</h1>
+  <p>你抽到的牌，会演成一场童话。</p>
+  <button class="primary" id="enterBtn">开启旅程</button>
+ </div>
+</section>
+<section id="divinationPane">
+ <article class="page" id="lobby">
+  <button class="return" id="home">‹　序幕</button>
+  <small>THE LETTER</small>
+  <h2>写给云端的信</h2>
+  <div class="input"><input id="questionInput" autocomplete="off" placeholder="此刻，你最想问什么？" aria-label="你的问题"><button id="clearInputBtn" aria-label="清空问题">×</button></div>
+  <div class="tags">
+                <button data-quick="感情发展" class="quick-tag">感情</button>
+                <button data-quick="事业方向" class="quick-tag">事业</button>
+                <button data-quick="财运状况" class="quick-tag">财运</button>
+                <button data-quick="人际关系" class="quick-tag">人际</button>
+                <button data-quick="学业进展" class="quick-tag">学业</button>
+                <button data-quick="自我成长" class="quick-tag">成长</button>
+  </div>
+  <div id="spreads">
+    <button data-size="2"><i></i>二牌<em>两难抉择</em></button>
+    <button data-size="3" class="active"><i></i>三牌<em>过去 · 现在 · 未来</em></button>
+    <button data-size="5"><i></i>五牌<em>深入探寻</em></button>
+  </div>
+  <select hidden id="spreadSelect"><option>3</option><option>2</option><option>5</option></select>
+  <div class="modes"><button id="modeStandardBtn" class="active">标准翻牌</button><button id="ModeSelectBtn">亲手选牌</button><button id="toggleManualBtn" title="首次抽牌后解锁">自选编号</button></div>
+  <div id="manualPanel"><p>按牌位填写编号，范围 1 至 78</p><div id="manualInputs"></div><button id="manualDrawBtn" class="primary">开牌</button></div>
+  <button id="drawBtn" class="primary">开始抽牌</button>
+  <button id="short">✧　单牌互动剧　✧</button>
+  <button id="resume" hidden>继续上一次的解读</button>
+ </article>
+ <article id="table" class="page" hidden>
+  <button class="return" id="new">‹　重选牌阵</button>
+  <small id="chapter"></small><h2 id="subject"></h2>
+  <div id="resultArea"></div>
+  <div id="after" hidden>
+    <button class="primary" id="replay">重映此剧</button>
+    <div class="modes"><button id="favoriteBtn">收藏</button><button id="exportBtn">分享文本</button><button id="shareImageBtn">分享图片</button></div>
+    <button id="restart">再问一次</button>
+  </div>
+ </article>
+</section>
 </main>
-<dialog id="sheet"></dialog>
-<noscript>请启用 JavaScript 后入场。</noscript>
-<script src="./nocturne/major.js"></script>
-<script src="./nocturne/ember.js"></script>
-<script src="./nocturne/tide.js"></script>
-<script src="./nocturne/show.js"></script>
+<dialog id="shelf">
+ <button class="close" aria-label="关闭手记">×</button>
+ <small>JOURNAL</small><h2>星尘手记</h2>
+ <button id="todayCard"></button>
+ <div class="modes"><button id="themeToggleBtn">切换明暗</button><button id="toggleFavBtn">我的收藏</button><button id="tickets">单牌票夹</button></div>
+ <div id="favoritesPanel"><button id="exportFavBtn">导出收藏</button><ul id="favList"></ul></div>
+ <div id="stubs" hidden></div>
+ <h3>过往牌阵</h3><input id="historySearch" placeholder="搜索历史" type="search"><ul id="historyList"></ul>
+ <div class="modes"><button id="backupBtn">备份数据</button><button id="importBtn">导入备份</button><button id="clearHistoryBtn">清空历史</button></div>
+ <input type="file" id="importFile" accept="application/json,.json" hidden>
+ <div class="modes"><a href="https://docs.qq.com/form/page/DWURYVXBSTHdQb0dj" target="_blank">我要留言</a><button id="candyDonateBtn">请吃糖</button><a href="https://docs.qq.com/smartsheet/DWWdUYXpIY2hrRGhU" target="_blank">查看留言</a></div>
+        <div class="changelog-panel">
+            <div class="changelog-header" id="changelogHeader">
+                <span class="changelog-icon">❁ 更新日志 ❁</span>
+                <span>▼</span>
+            </div>
+            <div class="changelog-content" id="changelogContent">
+                <p><strong>📜 版本历史</strong></p>
+                <ul>
+                    <li><strong>v0.1 - 2026.06.01</strong>：基础框架搭建，实现78张牌库、标准翻牌模式、手动选牌基础功能。</li>
+                    <li><strong>v0.2 - 2026.06.01</strong>：加入完整牌意库（大阿卡纳+小阿卡纳+宫廷牌），正逆位解释各具特色。</li>
+                    <li><strong>v0.3 - 2026.06.02</strong>：新增深色/浅色模式切换，优化卡片翻牌动画和震动反馈。</li>
+                    <li><strong>v0.4 - 2026.06.02</strong>：添加历史记录与收藏功能，支持复盘与导出JSON。</li>
+                    <li><strong>v0.5 - 2026.06.02</strong>：上线每日古牌指引（基于日期随机种子），增加分享文本和分享图片功能。</li>
+                    <li><strong>v0.6 - 2026.06.12</strong>：修复自选编号锁，改为首次翻牌后解锁，优化选牌模式界面。</li>
+                    <li><strong>v0.7 - 2026.06.02</strong>：扩充话术库，增加「直白提醒」「星尘指引」「星之低语」三层建议。</li>
+                    <li><strong>v0.8 - 2026.06.02</strong>：集成腾讯文档留言板，匿名互动；增加捐赠打赏入口。</li>
+                    <li><strong>v0.9 - 2026.06.02</strong>：多牌阵支持（二牌抉择、五牌深入），牌阵位置自动适配。</li>
+                    <li><strong>v1.0 - 2026.06.02</strong>：首个稳定版，修复分享图片牌背显示问题，优化图片跨域加载。</li>
+                    <li><strong>v1.3 - 2026.11.19</strong>：可用性与可读性——新增「备份数据 / 导入备份」（历史 + 收藏 + 主题一次导出，换机可恢复，导入自动去重）；新增「全部翻开」按钮，五牌阵不必逐张点击；次要文字颜色加深（对比度 3.91 → 5.4，达到 WCAG AA），正文与备注字号整体上调一档。</li>
+                    <li><strong>v1.2 - 2026.11.19</strong>：逻辑修复——盲抽改为洗牌后不重复取牌（原三牌阵约 3.8%、五牌阵约 12.3% 概率抽到同一张牌，现为 0）；修复分享图片时图片未就绪导致的空白；移除已失效的网易云背景音乐外链（链接返回网页而非音频），音乐按钮一并下线；同一问题 30 秒内重复抽牌时给出提示。</li>
+                    <li><strong>v1.1 - 2026.11.19</strong>：性能与加载优化——牌面图改为同源直连（移除第三方图床代理，实测由超时变为 1-3 秒）；截图库改为点击「分享图片」时才按需加载，首屏不再等待外网脚本；补齐页面描述、分享卡片（OG）与主题色等元信息；新增 PWA 离线安装（manifest + Service Worker + 图标）；牌背图预加载。</li>
+                    <li><strong>v1.5 - 2026.06.02</strong>：自选编号功能完善，支持输入多个编号一次性开牌，增加输入框防呆校验。</li>
+                    <li><strong>v2.0 - 2026.06.03</strong>：全面重构解读引擎，整合能量总结、逆位过半提醒、元素分析，话术动态匹配问题场景。</li>
+                    <li><strong>v3.0 - 2026.06.03</strong>：正式版——所有已知bug修复，分享图片完美生成，牌意库与话术库达到完美预期。</li>
+                </ul>
+                <p><strong>📢 如有建议或需求，欢迎通过留言板交流～</strong></p>
+                <p style="margin-top:12px; font-size:0.8rem; color:var(--text-secondary);">⭐ 感谢使用星尘古牌，愿星尘指引你的道路。</p>
+            </div>
+        </div>
+ <div class="modes"><a href="classic.html">旧版牌阵</a><a href="book.html">塔罗屋</a><a href="nocturne.html">旧版夜戏</a></div>
+ <p>仅供娱乐与自我探索</p>
+ <div id="cardModal"><div id="modalTextContent"></div></div>
+ <div id="donateModal"><div><button class="donate-close">关闭</button><img id="donateQr" alt="赞赏码"></div></div>
+</dialog>
+<div id="toastMsg" role="status"></div>
+<dialog id="film" aria-label="云上来信">
+ <div id="stage"></div>
+ <div class="cinema"><button id="pause">暂停</button><span id="meter"></span><button id="skip">看解读 ›</button></div>
+ <div id="narrative" aria-live="polite"></div>
+</dialog>
+<script src="js/config.js"></script><script src="js/cards.js"></script>
+<script src="js/meanings.js"></script><script src="js/reminders.js"></script>
+<script src="js/state.js"></script><script src="js/draw.js"></script>
+<script src="js/store.js"></script>
+<script>
+ // Restore the saved cards only on request. Re-dealing here would change their direction.
+ loadState=function(){
+  try{
+   const h=JSON.parse(localStorage.getItem('tarot_history'));
+   const f=JSON.parse(localStorage.getItem('tarot_favorites'));
+   if(Array.isArray(h))history=h;
+   if(Array.isArray(f))favorites=f;
+  }catch{}
+ };
+</script>
+<script src="js/main.js"></script>
+<script src="nocturne/major.js"></script><script src="nocturne/ember.js"></script><script src="nocturne/tide.js"></script>
+<script src="ciel/fable.js"></script><script src="ciel/house.js"></script>
 </body></html>

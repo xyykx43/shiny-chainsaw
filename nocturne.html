@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>星尘剧场 · 塔罗之夜</title>
+<meta name="theme-color" content="#090f2d">
+<meta name="description" content="星尘古牌的七十八幕夜戏。抽一张塔罗牌，走进画里，替故事中的自己做一次选择。">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./nocturne/art/seal.png">
+<link rel="stylesheet" href="./nocturne/stage.css">
+</head>
+<body data-page="poster">
+<main id="theatre">
+ <div id="camera" aria-hidden="true"><div id="sky"></div><div id="set"></div><div class="cloud west"></div><div class="cloud east"></div><div id="dust"></div><div class="wing left"></div><div class="wing right"></div></div>
+ <div id="screen" aria-live="polite"></div>
+ <header><button id="library" aria-label="打开票夹"></button><button id="sound" aria-label="开启声音"></button></header>
+ <div id="cut" aria-hidden="true"></div>
+</main>
+<dialog id="sheet"></dialog>
+<noscript>请启用 JavaScript 后入场。</noscript>
+<script src="./nocturne/major.js"></script>
+<script src="./nocturne/ember.js"></script>
+<script src="./nocturne/tide.js"></script>
+<script src="./nocturne/show.js"></script>
+</body></html>
