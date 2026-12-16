@@ -1,196 +1,25 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
-    <title>✦ 星尘·古牌 ✦ · 78张塔罗在线占卜</title>
-    <meta name="description" content="星尘·古牌：78 张完整塔罗牌库，三牌、二牌抉择、五牌深入三种牌阵，正逆位详细解读，支持历史复盘与收藏。">
-    <meta name="theme-color" content="#1a1612">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <link rel="canonical" href="https://xyykx43.github.io/shiny-chainsaw/">
-    <link rel="icon" href="./00.png" type="image/png">
-    <link rel="apple-touch-icon" href="./00.png">
-    <link rel="manifest" href="./manifest.json">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="星尘·古牌">
-    <meta property="og:title" content="✦ 星尘·古牌 ✦ 78张塔罗在线占卜">
-    <meta property="og:description" content="78 张完整塔罗牌库，三种牌阵，正逆位详细解读。一次抽牌，认真回答你心里的那个问题。">
-    <meta property="og:image" content="https://xyykx43.github.io/shiny-chainsaw/00.png">
-    <meta property="og:url" content="https://xyykx43.github.io/shiny-chainsaw/">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="✦ 星尘·古牌 ✦ 78张塔罗在线占卜">
-    <meta name="twitter:description" content="78 张完整塔罗牌库，三种牌阵，正逆位详细解读。">
-    <meta name="twitter:image" content="https://xyykx43.github.io/shiny-chainsaw/00.png">
-    <link rel="preload" as="image" href="./beibu.png">
-<link rel="stylesheet" href="css/style.css">
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>星尘剧场 · 塔罗之夜</title>
+<meta name="theme-color" content="#090f2d">
+<meta name="description" content="星尘古牌的七十八幕夜戏。抽一张塔罗牌，走进画里，替故事中的自己做一次选择。">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./nocturne/art/seal.png">
+<link rel="stylesheet" href="./nocturne/stage.css">
 </head>
-<body>
-<!-- ========== 环境检测与降级提示（完美优化） ========== -->
-<script>
-(function() {
-    // 检测是否为微信内置浏览器
-    var isWechat = /MicroMessenger/i.test(navigator.userAgent);
-    // 检测关键 ES6 API 是否支持
-    var isModern = typeof Promise !== 'undefined' && typeof fetch !== 'undefined' && typeof Symbol !== 'undefined';
-    // 获取微信版本号（粗略）
-    var wechatVersion = (navigator.userAgent.match(/MicroMessenger\/([\d.]+)/) || [])[1];
-    var needUpdate = isWechat && wechatVersion && wechatVersion < '7.0.0';
-
-    if ((isWechat && !isModern) || needUpdate) {
-        // 阻止后续脚本执行，显示友好提示
-        document.body && (document.body.innerHTML = '');
-        var div = document.createElement('div');
-        div.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:#f8f8f8;display:flex;align-items:center;justify-content:center;flex-direction:column;font-family:sans-serif;text-align:center;padding:20px;box-sizing:border-box;';
-        div.innerHTML = '<div style="background:#fff;border-radius:16px;padding:30px 20px;box-shadow:0 2px 12px rgba(0,0,0,0.1);max-width:280px;">' +
-                        '<div style="font-size:48px;margin-bottom:16px;">⚠️</div>' +
-                        '<div style="font-size:18px;font-weight:bold;margin-bottom:12px;">环境不支持</div>' +
-                        '<div style="font-size:14px;color:#666;margin-bottom:24px;">您的微信版本过低或浏览器不兼容，请升级微信，或长按下方链接复制后使用手机自带浏览器打开。</div>' +
-                        '<div style="font-size:12px;color:#999;word-break:break-all;background:#f0f0f0;padding:8px;border-radius:8px;">' + window.location.href + '</div>' +
-                        '<button onclick="location.href=location.href" style="margin-top:20px;background:#07c160;border:none;color:white;padding:8px 20px;border-radius:24px;font-size:14px;">尝试刷新</button>' +
-                        '</div>';
-        document.body && document.body.appendChild(div);
-        // 阻止原有脚本继续执行
-        throw new Error('Unsupported environment');
-    }
-})();
-</script>
-
-<div class="tarot-wrapper">
-    <div id="coverLayer" class="cover">
-        <div class="star-line">✧*̣̩  ✦  ✧*̣̩</div>
-        <h1>✧*̣̩ 星尘·古牌 *̣̩✧</h1>
-        <div class="star-line">⋆｡°✩  🃟  ✩°｡⋆</div>
-        <p style="color:#b8a78d;">𓂀 78张古牌 · 原版解语 · 星辰指引 𓂀</p>
-        <button id="enterBtn" class="enter-btn">✧ 入内 ✧</button>
-    </div>
-    <div id="divinationPane" class="divination-pane">
-        <div class="mode-group">
-            <button id="modeStandardBtn" class="mode-btn active">🎴 标准翻牌</button>
-            <button id="ModeSelectBtn" class="mode-btn">🎲 选牌模式</button>
-        </div>
-        <div class="top-bar">
-            <button id="themeToggleBtn">🌙 深色 · 护眼</button>
-            <button id="bgmToggleBtn">🎵 音乐 · 开</button>
-            <button id="clearHistoryBtn">🗑️ 清空历史</button>
-            <button id="exportBtn">📋 分享文本</button>
-            <button id="shareImageBtn">📸 分享图片</button>
-            <button id="favoriteBtn">⭐ 收藏</button>
-            <button id="toggleFavBtn">📖 查看收藏</button>
-            <select id="spreadSelect">
-                <option value="3">🃟 三牌 · 过去现在未来</option>
-                <option value="2">⚖️ 二牌 · 抉择</option>
-                <option value="5">🔮 五牌 · 深入</option>
-            </select>
-        </div>
-        <div id="todayCard" class="today-card">✨ 今日古牌指引 ✨ 点击查看</div>
-        <div class="question-area">
-            <label style="font-size:0.8rem;">•͈ᴗ⁃͈ ✧ 你想问什么？</label>
-            <div class="input-wrapper">
-                <input type="text" id="questionInput" placeholder="例如：感情发展 / 工作选择" autocomplete="off">
-                <span id="clearInputBtn" class="clear-input">✕</span>
-            </div>
-            <div style="margin-top:8px;">
-                <button data-quick="感情发展" class="quick-tag">✿ 感情</button>
-                <button data-quick="事业方向" class="quick-tag">✿ 事业</button>
-                <button data-quick="财运状况" class="quick-tag">✿ 财运</button>
-                <button data-quick="人际关系" class="quick-tag">✿ 人际</button>
-                <button data-quick="学业进展" class="quick-tag">✿ 学业</button>
-                <button data-quick="自我成长" class="quick-tag">✿ 成长</button>
-            </div>
-        </div>
-        <div style="text-align:center;">
-            <button id="drawBtn" class="btn-draw">✨ 开始翻牌 ✨</button>
-            <button id="toggleManualBtn" class="btn-draw" style="font-size:0.8rem;">🎴 自选编号</button>
-        </div>
-
-        <div class="changelog-panel">
-            <div class="changelog-header" id="changelogHeader">
-                <span class="changelog-icon">❁ 更新日志 ❁</span>
-                <span>▼</span>
-            </div>
-            <div class="changelog-content" id="changelogContent">
-                <p><strong>📜 版本历史</strong></p>
-                <ul>
-                    <li><strong>v0.1 - 2026.06.01</strong>：基础框架搭建，实现78张牌库、标准翻牌模式、手动选牌基础功能。</li>
-                    <li><strong>v0.2 - 2026.06.01</strong>：加入完整牌意库（大阿卡纳+小阿卡纳+宫廷牌），正逆位解释各具特色。</li>
-                    <li><strong>v0.3 - 2026.06.02</strong>：新增深色/浅色模式切换，优化卡片翻牌动画和震动反馈。</li>
-                    <li><strong>v0.4 - 2026.06.02</strong>：添加历史记录与收藏功能，支持复盘与导出JSON。</li>
-                    <li><strong>v0.5 - 2026.06.02</strong>：上线每日古牌指引（基于日期随机种子），增加分享文本和分享图片功能。</li>
-                    <li><strong>v0.6 - 2026.06.12</strong>：修复自选编号锁，改为首次翻牌后解锁，优化选牌模式界面。</li>
-                    <li><strong>v0.7 - 2026.06.02</strong>：扩充话术库，增加「直白提醒」「星尘指引」「星之低语」三层建议。</li>
-                    <li><strong>v0.8 - 2026.06.02</strong>：集成腾讯文档留言板，匿名互动；增加捐赠打赏入口。</li>
-                    <li><strong>v0.9 - 2026.06.02</strong>：多牌阵支持（二牌抉择、五牌深入），牌阵位置自动适配。</li>
-                    <li><strong>v1.0 - 2026.06.02</strong>：首个稳定版，修复分享图片牌背显示问题，优化图片跨域加载。</li>
-                    <li><strong>v1.3 - 2026.11.19</strong>：可用性与可读性——新增「备份数据 / 导入备份」（历史 + 收藏 + 主题一次导出，换机可恢复，导入自动去重）；新增「全部翻开」按钮，五牌阵不必逐张点击；次要文字颜色加深（对比度 3.91 → 5.4，达到 WCAG AA），正文与备注字号整体上调一档。</li>
-                    <li><strong>v1.2 - 2026.11.19</strong>：逻辑修复——盲抽改为洗牌后不重复取牌（原三牌阵约 3.8%、五牌阵约 12.3% 概率抽到同一张牌，现为 0）；修复分享图片时图片未就绪导致的空白；移除已失效的网易云背景音乐外链（链接返回网页而非音频），音乐按钮一并下线；同一问题 30 秒内重复抽牌时给出提示。</li>
-                    <li><strong>v1.1 - 2026.11.19</strong>：性能与加载优化——牌面图改为同源直连（移除第三方图床代理，实测由超时变为 1-3 秒）；截图库改为点击「分享图片」时才按需加载，首屏不再等待外网脚本；补齐页面描述、分享卡片（OG）与主题色等元信息；新增 PWA 离线安装（manifest + Service Worker + 图标）；牌背图预加载。</li>
-                    <li><strong>v1.5 - 2026.06.02</strong>：自选编号功能完善，支持输入多个编号一次性开牌，增加输入框防呆校验。</li>
-                    <li><strong>v2.0 - 2026.06.03</strong>：全面重构解读引擎，整合能量总结、逆位过半提醒、元素分析，话术动态匹配问题场景。</li>
-                    <li><strong>v3.0 - 2026.06.03</strong>：正式版——所有已知bug修复，分享图片完美生成，牌意库与话术库达到完美预期。</li>
-                </ul>
-                <p><strong>📢 如有建议或需求，欢迎通过留言板交流～</strong></p>
-                <p style="margin-top:12px; font-size:0.8rem; color:var(--text-secondary);">⭐ 感谢使用星尘古牌，愿星尘指引你的道路。</p>
-            </div>
-        </div>
-
-        <div id="manualPanel" class="manual-panel">
-            <p>📝 请输入卡牌编号 (1~78)，每个位置一个</p>
-            <div id="manualInputs" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;"></div>
-            <button id="manualDrawBtn" class="btn-draw">✦ 开牌 ✦</button>
-        </div>
-        <div id="resultArea" class="result-area" style="opacity:0;"></div>
-        <div id="favoritesPanel" class="favorites-panel">
-            <strong>★ 我的收藏 <button id="exportFavBtn" style="font-size:0.7rem;">📎 导出JSON</button></strong>
-            <ul id="favList"></ul>
-        </div>
-        <div class="backup-bar"><button id="backupBtn" class="quick-tag">💾 备份数据</button><button id="importBtn" class="quick-tag">📥 导入备份</button><input type="file" id="importFile" accept="application/json,.json" style="display:none"></div>
-        <div class="history-title">▼ 占卜历史 <input type="text" id="historySearch" class="history-search" placeholder="🔍 搜索历史..."></div>
-        <ul class="history-list" id="historyList"><li>—— 暂无 ——</li></ul>
-
-        <!-- 腾讯文档留言板 - 已替换为你提供的两个新链接 -->
-        <div class="guestbook-buttons">
-            <a href="https://docs.qq.com/form/page/DWURYVXBSTHdQb0dj" class="guestbook-btn" target="_blank">📝 我要留言</a>
-            <a href="https://docs.qq.com/smartsheet/DWWdUYXpIY2hrRGhU" class="guestbook-btn" target="_blank">👀 查看留言</a>
-        </div>
-        <div class="guestbook-note">
-            ✨ 点击「我要留言」写下你的想法（匿名，无需登录）<br>
-            💬 点击「查看留言」浏览大家的寄语
-        </div>
-
-        <div class="footer-disclaimer">
-            ✧ 心理娱乐参考，请理性看待 ✧<br>
-            ❁ 严谨封建迷信，仅个人娱乐 ❁
-        </div>
-    </div>
-</div>
-
-<div id="shareCardContainer" class="share-card-container"></div>
-
-<div id="toastMsg" class="toast-msg"></div>
-<div id="cardModal" class="modal"><div class="modal-content" id="modalTextContent"></div></div>
-<div id="candyDonateBtn" class="candy-donate-btn">🍬 ´ₒ⦁⩊⦁ₒ` 🍬</div>
-<div id="donateModal" class="donate-modal">
-    <div class="donate-modal-content">
-        <span class="donate-close">&times;</span>
-        <h3>🍭 谢谢支持 🍭</h3>
-        <p>如果古牌的解语对你有帮助，请我吃颗糖～ 随意打赏，心意最大 ✨</p>
-        <div class="donate-qrcodes">
-            <div class="donate-qrcode-item">
-                <img id="donateQr" src="" alt="赞赏码">
-                <span>🍬 赞赏码</span>
-            </div>
-        </div>
-        <p style="margin-top: 16px; font-size: 12px;">🌟 •͈ᴗ⁃͈ ✧你的支持是我继续更新的动力 🌟</p>
-    </div>
-</div>
-
-<script src="js/config.js"></script>
-<script src="js/cards.js"></script>
-<script src="js/meanings.js"></script>
-<script src="js/reminders.js"></script>
-<script src="js/state.js"></script>
-<script src="js/draw.js"></script>
-<script src="js/store.js"></script>
-<script src="js/main.js"></script>
-</body>
-</html>
+<body data-page="poster">
+<main id="theatre">
+ <div id="camera" aria-hidden="true"><div id="sky"></div><div id="set"></div><div class="cloud west"></div><div class="cloud east"></div><div id="dust"></div><div class="wing left"></div><div class="wing right"></div></div>
+ <div id="screen" aria-live="polite"></div>
+ <header><button id="library" aria-label="打开票夹"></button><button id="sound" aria-label="开启声音"></button></header>
+ <div id="cut" aria-hidden="true"></div>
+</main>
+<dialog id="sheet"></dialog>
+<noscript>请启用 JavaScript 后入场。</noscript>
+<script src="./nocturne/major.js"></script>
+<script src="./nocturne/ember.js"></script>
+<script src="./nocturne/tide.js"></script>
+<script src="./nocturne/show.js"></script>
+</body></html>
